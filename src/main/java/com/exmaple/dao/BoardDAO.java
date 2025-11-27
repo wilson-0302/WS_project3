@@ -150,5 +150,15 @@ public class BoardDAO {
         }
     }
 
+    public void updateLike(int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement("UPDATE BOARD SET `like` = `like` + 1 WHERE id = ?");
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 }
