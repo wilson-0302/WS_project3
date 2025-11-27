@@ -113,5 +113,42 @@ public class BoardDAO {
         return list;
     }
 
+    public BoardVO viewBoard(int id){
+        BoardVO vo = null;
+        updateCnt(id);
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement(BOARD_GET);
+            stmt.setInt(1, id);
+            rs = stmt.executeQuery();
+            if (rs.next()) {
+                vo = new BoardVO();
+                vo.setId(rs.getInt("id"));
+                vo.setTitle(rs.getString("title"));
+                vo.setWriter(rs.getString("writer"));
+                vo.setAnonymous(rs.getBoolean("anonymous"));
+                vo.setLike(rs.getInt("like"));
+                vo.setContent(rs.getString("content"));
+                vo.setRegdate(rs.getString("regdate"));
+                vo.setCnt(rs.getInt("cnt"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return vo;
+    }
+
+    public void updateCnt(int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement("UPDATE BOARD SET cnt = cnt + 1 WHERE id = ?");
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 }
