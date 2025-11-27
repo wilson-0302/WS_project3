@@ -55,6 +55,11 @@
             font-size : 20px;
             padding-right: 10px;
         }
+        .content {
+            white-space: pre;
+            font-family: 'Hitech';
+            font-size: 16px;
+        }
     </style>
 
 </head>
@@ -80,8 +85,8 @@
         <p class="text-muted mb-3"><b>조회수 :</b> <%= vo.getCnt() %></p>
         <hr>
 
-        <div class="mt-3 mb-3" style="white-space:pre-wrap;">
-            <%= vo.getContent() %>
+        <div>
+            <pre class="content"><%= vo.getContent() %></pre>
         </div>
 
         <hr>
