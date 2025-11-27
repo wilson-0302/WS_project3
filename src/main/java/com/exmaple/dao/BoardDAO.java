@@ -16,7 +16,7 @@ public class BoardDAO {
     ResultSet rs = null;
 
     private final String BOARD_INSERT = "insert into BOARD (title, anonymous, `like`, writer, content) values(?,?,?,?,?)";
-    private final String BOARD_UPDATE = "update BOARD set title = ?, anonymous = ?, like = ?, writer = ?, content = ?, regdate = ? where id = ?";
+    private final String BOARD_UPDATE = "update BOARD set title = ?, anonymous = ?, writer = ?, content = ? where id = ?";
     private final String BOARD_DELETE = "delete from BOARD where id = ?";
     private final String BOARD_LIST = "select * from BOARD";
     private final String BOARD_GET = "select * from BOARD where id = ?";
@@ -109,7 +109,6 @@ public class BoardDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
         return list;
     }
 
@@ -135,7 +134,6 @@ public class BoardDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
         return vo;
     }
 
@@ -161,4 +159,20 @@ public class BoardDAO {
         }
     }
 
+    public int updateBoard(BoardVO vo, int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement(BOARD_UPDATE);
+            stmt.setString(1, vo.getTitle());
+            stmt.setBoolean(2, vo.isAnonymous());
+            stmt.setString(3, vo.getWriter());
+            stmt.setString(4, vo.getContent());
+            stmt.setInt(5, id);
+            stmt.executeUpdate();
+            return 1;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }
