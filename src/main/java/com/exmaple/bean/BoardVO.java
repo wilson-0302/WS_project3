@@ -9,6 +9,25 @@ public class BoardVO {
     private String content;
     private String regdate;
     private int cnt;
+    private String filename;
+
+    public BoardVO(){}
+
+    public BoardVO(String title, String writer, boolean anonymous, String content, String filename) {
+        this.title = title;
+        this.writer = writer;
+        this.anonymous = anonymous;
+        this.content = content;
+        this.filename = filename;
+    }
+
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
+    }
 
     public int getId() {
         return id;

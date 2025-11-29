@@ -15,8 +15,8 @@ public class BoardDAO {
     PreparedStatement stmt = null;
     ResultSet rs = null;
 
-    private final String BOARD_INSERT = "insert into BOARD (title, anonymous, `like`, writer, content) values(?,?,?,?,?)";
-    private final String BOARD_UPDATE = "update BOARD set title = ?, anonymous = ?, like = ?, writer = ?, content = ?, regdate = ? where id = ?";
+    private final String BOARD_INSERT = "insert into BOARD (title, anonymous, `like`, writer, content, filename) values(?,?,?,?,?,?)";
+    private final String BOARD_UPDATE = "update BOARD set title = ?, anonymous = ?, writer = ?, content = ?, filename = ? where id = ?";
     private final String BOARD_DELETE = "delete from BOARD where id = ?";
     private final String BOARD_LIST = "select * from BOARD";
     private final String BOARD_GET = "select * from BOARD where id = ?";
@@ -30,6 +30,7 @@ public class BoardDAO {
             stmt.setInt(3, vo.getLike());
             stmt.setString(4, vo.getWriter());
             stmt.setString(5, vo.getContent());
+            stmt.setString(6, vo.getFilename());
             stmt.executeUpdate();
             return 1;
         } catch (Exception e) {
@@ -54,6 +55,7 @@ public class BoardDAO {
                 vo.setLike(rs.getInt("like"));
                 vo.setContent(rs.getString("content"));
                 vo.setRegdate(rs.getString("regdate"));
+                vo.setFilename(rs.getString("filename"));
                 vo.setCnt(rs.getInt("cnt"));
                 list.add(vo);
             }
@@ -102,6 +104,7 @@ public class BoardDAO {
                 vo.setLike(rs.getInt("like"));
                 vo.setContent(rs.getString("content"));
                 vo.setRegdate(rs.getString("regdate"));
+                vo.setFilename(rs.getString("filename"));
                 vo.setCnt(rs.getInt("cnt"));
                 list.add(vo);
             }
@@ -109,9 +112,72 @@ public class BoardDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
         return list;
     }
 
+    public BoardVO viewBoard(int id){
+        BoardVO vo = null;
+        updateCnt(id);
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement(BOARD_GET);
+            stmt.setInt(1, id);
+            rs = stmt.executeQuery();
+            if (rs.next()) {
+                vo = new BoardVO();
+                vo.setId(rs.getInt("id"));
+                vo.setTitle(rs.getString("title"));
+                vo.setWriter(rs.getString("writer"));
+                vo.setAnonymous(rs.getBoolean("anonymous"));
+                vo.setLike(rs.getInt("like"));
+                vo.setContent(rs.getString("content"));
+                vo.setRegdate(rs.getString("regdate"));
+                vo.setFilename(rs.getString("filename"));
+                vo.setCnt(rs.getInt("cnt"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return vo;
+    }
 
+    public void updateCnt(int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement("UPDATE BOARD SET cnt = cnt + 1 WHERE id = ?");
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void updateLike(int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement("UPDATE BOARD SET `like` = `like` + 1 WHERE id = ?");
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public int updateBoard(BoardVO vo, int id){
+        try {
+            conn = JDBCUtil.getConnection();
+            stmt = conn.prepareStatement(BOARD_UPDATE);
+            stmt.setString(1, vo.getTitle());
+            stmt.setBoolean(2, vo.isAnonymous());
+            stmt.setString(3, vo.getWriter());
+            stmt.setString(4, vo.getContent());
+            stmt.setInt(5, id);
+            stmt.setString(6, vo.getFilename());
+            stmt.executeUpdate();
+            return 1;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 }
