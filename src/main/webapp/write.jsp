@@ -47,7 +47,7 @@
 
   <div class="card p-4 shadow-sm">
 
-    <form action="write_ok.jsp" method="post">
+    <form method="post" action="write_ok.jsp" enctype="multipart/form-data">
 
       <div class="mb-3">
         <label class="form-label">제목</label>
@@ -64,6 +64,11 @@
         <label class="form-check-label" for="anonCheck">
           익명
         </label>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">이미지</label>
+        <input type="file" name="photo" class="form-control"/>
       </div>
 
       <div class="mb-3">
