@@ -83,8 +83,13 @@
         <p class="text-muted mb-1"><b>작성일 :</b> <%= vo.getRegdate() %></p>
         <p class="text-muted mb-1"><b>좋아요 :</b> <%= vo.getLike() %></p>
         <p class="text-muted mb-3"><b>조회수 :</b> <%= vo.getCnt() %></p>
-        <hr>
 
+        <% if (vo.getFilename() != null) { %>
+        <img src="<%= request.getContextPath() %>/upload/<%= vo.getFilename() %>"
+             style="max-width: 400px; border-radius: 10px; margin-top: 20px;">
+        <% } %>
+
+        <hr>
         <div>
             <pre class="content"><%= vo.getContent() %></pre>
         </div>

@@ -62,13 +62,18 @@
 
     <h2 class="mb-4">게시글 수정</h2>
     <div class="card shadow-sm p-4">
-        <form action="edit_ok.jsp" method="post">
+        <form method="post" action="edit_ok.jsp?id=<%= vo.getId() %>" enctype="multipart/form-data">
             <input type="hidden" name="id" value="<%= vo.getId() %>"/>
             제목 : <input type="text" name="title" value="<%= vo.getTitle() %>" /><br><br>
             작성자 : <input type="text" name="writer" value="<%= vo.getWriter() %>" /><br><br>
             익명 :
             <input type="checkbox" name="anonymous" value="true"
                     <%= vo.isAnonymous() ? "checked" : "" %> /><br><br>
+
+            <div class="mb-3">
+                <label class="form-label">이미지</label>
+                <input type="file" name="photo" class="form-control"/>
+            </div>
 
             내용 : <br>
             <textarea name="content" rows="5" cols="50"><%= vo.getContent() %></textarea>
